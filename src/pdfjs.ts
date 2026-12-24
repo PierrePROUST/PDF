@@ -23,6 +23,10 @@ export function chargerDocument(donnees: Uint8Array<ArrayBuffer>) {
     data: donnees,
     cMapUrl: BASE_RESSOURCES + "cmaps/",
     standardFontDataUrl: BASE_RESSOURCES + "standard_fonts/",
+    // Polices non incluses dans le PDF : toujours celles livrées avec PDF.js. Par défaut, PDF.js
+    // cherche une police du système ; Android n'a pas Times et affichait sa police « serif »,
+    // plus large et tassée, au milieu des lignes en vrai Times.
+    useSystemFonts: false,
     wasmUrl: BASE_RESSOURCES + "wasm/",
     iccUrl: BASE_RESSOURCES + "iccs/",
     enableXfa: false,
