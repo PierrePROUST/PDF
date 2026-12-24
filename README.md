@@ -91,6 +91,7 @@ npm run preview    # sert dist/ localement
 
 - Vite + TypeScript, sans framework d'interface. Moteur PDF : `pdfjs-dist` (version figée).
 - Le service worker (`src/sw.js`) est un modèle : la liste des fichiers à mettre en cache et la version sont injectées au build par `vite.config.ts`. Les ressources de PDF.js (polices standard, CMaps, wasm) sont copiées dans `dist/pdfjs/` pour le hors-ligne.
+- Polices non incluses dans un PDF : `useSystemFonts: false` (`src/pdfjs.ts`) fait utiliser celles livrées avec PDF.js, et non celles du téléphone (Android n'a pas Times).
 - Icônes : `node outils/generer-icones.mjs` (à partir de `outils/icone.svg`, nécessite Playwright).
 
 ### PDF de test
